@@ -32,3 +32,84 @@ a {
 button {
     cursor: pointer;
 }
+
+.header {
+    max-width: 1600px;
+    min-height: 102px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    width: 67px;
+    height: auto;
+}
+.brand img {
+    display: block;
+    width: 67px;
+    height: auto;
+}
+.brand-type {
+    display: flex;
+    flex-direction: column;
+}
+.brand-type strong {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.1;
+}
+.brand-type small {
+    margin-top: 6px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2.2px;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.desktop-nav a:hover {
+    color: var(--navy);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 5px;
+    background-color: var(--navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.button:hover {
+    background-color: #2058a2;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .header {
+        padding: 24px;
+    }
+
+    .desktop-nav {
+        order: 3;
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+}
