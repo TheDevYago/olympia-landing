@@ -1,0 +1,34 @@
+:root {
+    --ink: #051428;
+    --navy: #0f3e7d;
+    --paper: #f7f8fa;
+    --muted: #667184;
+    --line: #d9dfe6;
+    --sky: #9dbfe9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 16px;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
