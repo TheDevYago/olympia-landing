@@ -69,7 +69,9 @@
     { caption: 'SUA MARCA EM MOVIMENTO', title: 'Conteúdo pronto.\nConexões à vista.', text: 'Programamos as postagens com legendas otimizadas e uma comunicação consistente. Sua presença ganha ritmo e continuidade.', art: 'column' },
     { caption: 'CADA VOO ENSINA ALGO NOVO', title: 'Analisar, aprender\ne ir mais longe.', text: 'Acompanhamos as métricas e analisamos os resultados para ajustar a estratégia. A evolução faz parte de cada etapa do trabalho.', art: 'growth' }
   ];
+
   const stepButtons = $$('.process-tabs [role="tab"]');
+
   function activateStep(index, focus = false) {
     const step = steps[index];
     stepButtons.forEach((button, i) => { button.setAttribute('aria-selected', String(i === index)); button.tabIndex = i === index ? 0 : -1; });
@@ -125,30 +127,60 @@
   $('.dialog-close').addEventListener('click', closeDialog);
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(); } });
   dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); opener?.focus(); });
-  $('#brief-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get('name')).trim();
-    const brand = String(data.get('brand')).trim();
-    if (!name || !brand) { const input = !name ? event.currentTarget.elements.name : event.currentTarget.elements.brand; input.setCustomValidity('Preencha este campo para continuar.'); input.reportValidity(); input.addEventListener('input', () => input.setCustomValidity(''), { once: true }); return; }
-    $('#brief-message').value = `Olá, Olympia! Me chamo ${name} e minha marca é ${brand}.\n\nMeu objetivo é: ${String(data.get('goal')).toLowerCase()}.\n\nGostaria de conversar sobre como podemos trabalhar juntos. Vamos marcar uma reunião diagnóstica?`;
-    $('#brief-form-view').hidden = true;
-    $('#brief-result-view').hidden = false;
-    $('#copy-status').textContent = '';
-    $('#copy-brief').textContent = 'Copiar mensagem';
-    $('#copy-brief').focus();
-  });
-  $('#edit-brief').addEventListener('click', () => { $('#brief-form-view').hidden = false; $('#brief-result-view').hidden = true; $('#brief-form input').focus(); });
-  $('#copy-brief').addEventListener('click', async () => {
-    const message = $('#brief-message');
-    try {
-      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(message.value);
-      $('#copy-brief').textContent = 'Mensagem copiada!';
-      $('#copy-status').textContent = 'Agora, é só abrir o Instagram e enviar sua mensagem.';
-    } catch {
-      message.focus(); message.select();
-      $('#copy-status').textContent = 'Sua mensagem está selecionada. Use a opção Copiar do seu dispositivo.';
+
+  const briefForm = $('#brief-form');
+
+  briefForm.addEventListener('input', event => {
+    if (event.target instanceof HTMLInputElement) {
+      event.target.setCustomValidity('');
     }
+  });
+
+  briefForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    // Evita que campos obrigatórios contenham apenas espaços.
+    for (const fieldName of ['name', 'brand', 'email']) {
+      const field = briefForm.elements.namedItem(fieldName);
+
+      field.value = field.value.trim();
+      field.setCustomValidity(
+          field.value ? '' : 'Preencha este campo para continuar.'
+      );
+    }
+
+    if (!briefForm.reportValidity()) return;
+
+    const data = new FormData(briefForm);
+
+    const name = String(data.get('name') || '').trim();
+    const brand = String(data.get('brand') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const goal = String(data.get('goal') || '').trim();
+
+    let instagram = String(data.get('instagram') || '').trim();
+
+    // Acrescenta @ quando a pessoa informa somente o usuário.
+    if (instagram && /^[a-zA-Z0-9._]+$/.test(instagram)) {
+      instagram = `@${instagram}`;
+    }
+
+    const message = [
+      'Olá, Olympia! Vim pelo site e gostaria de conversar.',
+      '',
+      `Meu nome: ${name}`,
+      `Meu negócio: ${brand}`,
+      `Instagram: ${instagram || 'Não informado'}`,
+      `E-mail: ${email}`,
+      '',
+      `O que quero conquistar: ${goal}`,
+      '',
+      'Gostaria de entender como a Olympia pode ajudar meu negócio.'
+    ].join('\n');
+
+    const whatsappNumber = '5571991299435';
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.location.assign(whatsappUrl);
   });
 })();
