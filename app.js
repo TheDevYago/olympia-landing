@@ -126,7 +126,18 @@
   const closeDialog = () => dialog.close();
   $('.dialog-close').addEventListener('click', closeDialog);
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(); } });
-  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); opener?.focus(); });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+
+    const form = $('#brief-form');
+    form.reset();
+
+    form.querySelectorAll('input, select, textarea').forEach(field => {
+      field.setCustomValidity('');
+    });
+
+    opener?.focus();
+  });
 
   const briefForm = $('#brief-form');
 
@@ -181,6 +192,6 @@
     const whatsappNumber = '5571991299435';
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    window.location.assign(whatsappUrl);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 })();
