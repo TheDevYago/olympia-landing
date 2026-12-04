@@ -181,6 +181,46 @@ button {
     width: auto;
 }
 
+/* CSS - Grafismos Banner */
+.hero-orbit {
+    position: absolute;
+    top: -10px;
+    right: -3%;
+    width: 108%;
+    height: 100%;
+    color: #83a5d0;
+    opacity: 0.44;
+    transform-origin: center;
+    animation: orbit-float 12s ease-in-out infinite;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(120deg, transparent, black);
+}
+
+/* Animações */
+@keyframes orbit-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(4deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit {
+        animation: none;
+    }
+}
 
 /* Responsividade */
 @media (max-width: 900px) {
