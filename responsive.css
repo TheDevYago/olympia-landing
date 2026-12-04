@@ -352,3 +352,20 @@
         padding-inline: 20px;
     }
 }
+
+#brief-form .brief-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+#brief-form .brief-form-row > label,
+#brief-form .brief-form-row input {
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    #brief-form .brief-form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
