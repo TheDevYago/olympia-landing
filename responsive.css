@@ -369,3 +369,114 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Chamada para o Instagram */
+.instagram-callout {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    padding: 36px;
+    margin-bottom: var(--section-gap, 72px);
+    border: 1px solid #ccd9eb;
+    border-radius: 7px;
+    background: linear-gradient(120deg, #eaf1fb, var(--paper));
+}
+
+.instagram-callout-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border: 1px solid #c3d4eb;
+    border-radius: 20px;
+    background: #ffffff99;
+    color: var(--navy);
+}
+
+.instagram-callout-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.instagram-callout-copy {
+    min-width: 0;
+}
+
+.instagram-callout-copy .eyebrow {
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: 12px;
+    letter-spacing: 1.2px;
+}
+
+.instagram-callout-copy h2 {
+    margin: 0;
+    font-size: clamp(28px, 2.7vw, 40px);
+    line-height: 1.2;
+}
+
+.instagram-callout-copy h2 span {
+    color: var(--navy);
+    font-style: italic;
+}
+
+.instagram-callout-copy p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.instagram-callout-handle {
+    display: block;
+    margin-top: 12px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.instagram-callout-button {
+    min-height: 52px;
+    gap: 20px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .instagram-callout {
+        grid-template-columns: 52px minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+        padding: 28px;
+        margin-bottom: 56px;
+    }
+
+    .instagram-callout-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+    }
+
+    .instagram-callout-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .instagram-callout-button {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .instagram-callout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px;
+        gap: 22px;
+    }
+
+    .instagram-callout-copy h2 {
+        font-size: 29px;
+    }
+}
