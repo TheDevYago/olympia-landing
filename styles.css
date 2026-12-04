@@ -204,6 +204,36 @@ button {
     mask-image: linear-gradient(120deg, transparent, black);
 }
 
+/* Css - Selo Banner */
+.hero-seal {
+    position: absolute;
+    z-index: 2;
+    top: 29px;
+    right: 55px;
+    width: 132px;
+    height: 132px;
+    border: 1px solid #91a6c33b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+.hero-seal svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #cad7e9;
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    transform-origin: center;
+    animation: seal-spin 35s linear infinite;
+}
+.hero-seal img {
+    width: 62px;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
 /* Animações */
 @keyframes orbit-float {
     0%,
@@ -219,6 +249,18 @@ button {
 @media (prefers-reduced-motion: reduce) {
     .hero-orbit {
         animation: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit,
+    .hero-seal svg {
+        animation: none;
+    }
+}
+
+@keyframes seal-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
@@ -260,5 +302,19 @@ button {
     .hero-statue {
         right: -12%;
         height: 100%;
+    }
+}
+@media (max-width: 800px) {
+    .hero-seal {
+        top: 60px;
+        right: auto;
+        left: 24px;
+
+        width: 103px;
+        height: 103px;
+    }
+
+    .hero-seal img {
+        width: 46px;
     }
 }
