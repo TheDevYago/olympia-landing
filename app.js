@@ -194,4 +194,5 @@
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
+  briefForm.querySelector('button[type="submit"]').disabled = false;
 })();
