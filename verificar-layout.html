@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Olympia — conferir tamanhos de janela</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #e7ebf1; color: #051428; font: 16px/1.6 Arial, sans-serif; }
+        header { padding: 24px; background: #051428; color: white; }
+        h1 { margin: 0 0 8px; font-size: 26px; }
+        p { margin: 0; max-width: 1000px; }
+        main { padding: 24px; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+        select, button, a { font: inherit; }
+        select, button { padding: 12px 16px; border: 1px solid #a7b7cb; border-radius: 5px; background: white; color: #051428; }
+        select { max-width: 100%; }
+        button { cursor: pointer; }
+        a { color: #0f3e7d; }
+        #result { padding: 16px; margin-bottom: 20px; background: white; border-radius: 6px; }
+        #summary { font-weight: bold; }
+        #checks { margin: 8px 0 0; padding-left: 24px; }
+        #canvas { position: relative; overflow: hidden; background: white; border: 1px solid #b5c1d1; margin: auto; }
+        iframe { display: block; position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; }
+        .note { margin-top: 16px; color: #43546a; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Conferir a Olympia em diferentes janelas</h1>
+        <p>A prévia abaixo usa a largura e a altura escolhidas. A imagem inteira é reduzida para caber nesta página; as regras responsivas são calculadas dentro da janela simulada.</p>
+    </header>
+    <main>
+        <div class="controls">
+            <label for="profile">Tamanho da janela:</label>
+            <select id="profile">
+                <option value="1920,940">Monitor 1920×1080 — área útil de 1920×940</option>
+                <option value="1920,1080">Janela de 1920×1080</option>
+                <option value="1366,640">Notebook 1366×768 — área útil de 1366×640</option>
+                <option value="1366,768">Janela de 1366×768</option>
+                <option value="1280,720">MacBook — janela de 1280×720</option>
+                <option value="1440,800">MacBook — janela de 1440×800</option>
+                <option value="1512,860">MacBook — janela de 1512×860</option>
+                <option value="1728,990">MacBook — janela de 1728×990</option>
+                <option value="390,844">Celular — janela de 390×844</option>
+            </select>
+            <button id="repeat" type="button">Conferir novamente</button>
+            <a href="index.html">Abrir o site na janela atual</a>
+        </div>
+        <section id="result" aria-live="polite">
+            <div id="summary">Carregando a prévia…</div>
+            <ul id="checks"></ul>
+        </section>
+        <div id="canvas">
+            <iframe id="preview" title="Prévia responsiva da Olympia"></iframe>
+        </div>
+        <p class="note">As dimensões representam pixels CSS. A conferência usa o navegador atual; para conferir Safari, abra esta mesma página no MacBook.</p>
+    </main>
+    <script>
+        const profile = document.getElementById('profile');
+        const frame = document.getElementById('preview');
+        const canvas = document.getElementById('canvas');
+        const summary = document.getElementById('summary');
+        const list = document.getElementById('checks');
+        let width = 1920;
+        let height = 940;
+
+        function fitPreview() {
+            const available = Math.max(280, document.documentElement.clientWidth - 48);
+            const scale = Math.min(1, available / width);
+            frame.style.width = width + 'px';
+            frame.style.height = height + 'px';
+            frame.style.transform = 'scale(' + scale + ')';
+            canvas.style.width = Math.round(width * scale) + 'px';
+            canvas.style.height = Math.round(height * scale) + 'px';
+        }
+
+        async function inspect() {
+            const doc = frame.contentDocument;
+            const win = frame.contentWindow;
+            if (!doc || !doc.querySelector('.hero')) return;
+            if (doc.fonts) await doc.fonts.ready;
+            await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
+            const hero = doc.querySelector('.hero').getBoundingClientRect();
+            const title = doc.querySelector('.hero-emphasis').getBoundingClientRect();
+            const cta = doc.querySelector('.hero-copy .button').getBoundingClientRect();
+            const bottom = doc.querySelector('.hero-bottom').getBoundingClientRect();
+            const image = doc.querySelector('.hero-statue');
+            const checks = [
+                [doc.documentElement.scrollWidth <= win.innerWidth + 1, 'Página sem rolagem horizontal'],
+                [title.right <= hero.right - 8 && title.left >= hero.left, 'Título dentro do banner'],
+                [image.complete && image.naturalWidth > 0, 'Escultura carregada'],
+                [!doc.fonts || doc.fonts.check('800 20px Montserrat'), 'Fonte Montserrat carregada']
+            ];
+            if (width >= 1024) {
+                checks.push([cta.bottom <= bottom.top - 4, 'Botão principal separado da base do banner']);
+                checks.push([cta.bottom <= win.innerHeight - 4, 'Botão principal visível na primeira tela']);
+                const brand = doc.querySelector('.header .brand').getBoundingClientRect();
+                const nav = doc.querySelector('.desktop-nav').getBoundingClientRect();
+                const contact = doc.querySelector('.header-cta').getBoundingClientRect();
+                checks.push([brand.right + 8 <= nav.left && nav.right + 8 <= contact.left, 'Marca, navegação e contato sem sobreposição']);
+            }
+            list.replaceChildren();
+            for (const [passed, message] of checks) {
+                const item = document.createElement('li');
+                item.textContent = (passed ? 'OK — ' : 'Conferir — ') + message;
+                list.append(item);
+            }
+            const failures = checks.filter(([passed]) => !passed).length;
+            summary.textContent = width + '×' + height + ' — ' + (failures ? failures + ' ponto(s) para conferir' : 'checagens geométricas aprovadas');
+        }
+
+        function changeProfile() {
+            [width, height] = profile.value.split(',').map(Number);
+            summary.textContent = 'Carregando ' + width + '×' + height + '…';
+            list.replaceChildren();
+            fitPreview();
+            frame.src = 'index.html?conferencia=' + width + 'x' + height;
+        }
+
+        frame.addEventListener('load', inspect);
+        profile.addEventListener('change', changeProfile);
+        document.getElementById('repeat').addEventListener('click', inspect);
+        window.addEventListener('resize', fitPreview);
+        changeProfile();
+    </script>
+</body>
+</html>

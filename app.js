@@ -22,7 +22,9 @@
     $('.scroll-progress').style.transform = `scaleX(${distance > 0 ? window.scrollY / distance : 0})`;
     scheduled = false;
   };
-  window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } }, { passive: true });
+  const scheduleProgress = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } };
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress, { passive: true });
   updateProgress();
   $('#year').textContent = new Date().getFullYear();
 

@@ -40,6 +40,7 @@ Seu histórico anterior permanece na pasta `.git`. O envio ao GitHub pode ser fe
 
 - `index.html`: estrutura completa e SVGs.
 - `styles.css`: identidade visual, animações e layouts responsivos.
+- `responsive.css`: ajustes de composição para monitores e notebooks, considerando largura e altura útil.
 - `app.js`: menu, serviços, etapas, depoimentos, parallax, diálogo e cópia do briefing.
 - `assets/`: imagens da apresentação, Pégaso, fontes Montserrat e licença da fonte.
 - `servidor.cjs`: servidor estático para desenvolvimento local.
@@ -52,3 +53,13 @@ Os links de contato apontam para https://www.instagram.com/ag.olympia/.
 O briefing prepara uma mensagem para o visitante copiar e enviar pelo Instagram. Os campos não são enviados automaticamente nem armazenados.
 
 As cores principais ficam no início do CSS, no bloco `:root`. O conteúdo de cada etapa e os depoimentos ficam nas listas `steps` e `quotes` em `app.js`. As imagens e fontes estão incluídas no pacote; a aparência não depende do Google Fonts.
+
+## Composição em monitores e notebooks
+
+A atualização considera o monitor de 1920×1080, o notebook de 1366×768 e janelas com larguras de 1280, 1440, 1512 e 1728 pixels CSS. A altura útil do navegador pode ser menor que a resolução do monitor por causa das barras do navegador e do sistema. Em telas Retina, a escala do sistema também muda a largura útil; o layout acompanha a janela.
+
+O banner usa largura e altura da janela para ajustar título, escultura e espaçamentos. Abaixo de 1024 pixels, os layouts de tablet e celular continuam definidos em `styles.css`.
+
+O CSS adicional é carregado depois de `styles.css`; mantenha essa ordem. Para conferir diferentes áreas úteis no seu navegador, abra `http://127.0.0.1:3000/verificar-layout.html`.
+
+A validação desta atualização inclui sintaxe JavaScript, integridade dos arquivos e respostas HTTP dos recursos. A conferência visual em navegadores reais, incluindo Safari no MacBook, deve ser feita com o servidor local e a página de verificação.
